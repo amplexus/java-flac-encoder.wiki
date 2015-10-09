@@ -1,0 +1,47 @@
+# Overview
+
+# One Off Activities
+
+## Create GPG key
+
+    gpg --gen-key
+
+## Update $M2_HOME/settings.xml
+
+    <servers>
+        <server>
+            <id>sonatype-nexus-snapshots</id>
+            <username>__your_sonatype_login__</username>
+            <password>__your_sonatype_password__</password>
+        </server>
+        <server>
+             <id>sonatype-nexus-staging</id>
+            <username>__your_sonatype_login__</username>
+            <password>__your_sonatype_password__</password>
+        </server>
+    </servers>
+    <profiles>
+        <profile>
+            <id>sign</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <gpg.passphrase>__your_gpg_passphrase__</gpg.passphrase>
+            </properties>
+        </profile>
+    </profiles>
+
+# Per-Release Activities
+
+## Prepare The Release
+
+    mvn -Dresume=false -Dgpg.passphrase=****** clean release:prepare
+
+## Upload To Nexus
+
+    mvn release:perform
+
+# References
+
+* [Blog article about publishing from GitHub to Maven Central](http://datumedge.blogspot.co.uk/2012/05/publishing-from-github-to-maven-central.html)
