@@ -48,11 +48,24 @@ This page describes how to setup your dev environment to publish an artifact to 
 
 ### Snapshot
 
+Note: Ensure the pom.xml version is postfixed with "-SNAPSHOT".
+
     mvn release:perform
 
 ### Release
 
+Note: Ensure the pom.xml version is NOT postfixed with "-SNAPSHOT".
+
     mvn clean deploy
+
+## Close The Release In Nexus
+
+* Login to https//oss.sonatype.org/
+* Select Staging Repositories
+* Scroll down the repository list to find a repository called "netsourceforgejavaflacencoder"
+* Select that repository and click the "Close" button
+
+## Update your 
 
 # References
 
