@@ -46,7 +46,13 @@ This page describes how to setup your dev environment to publish an artifact to 
 
 ## Upload To Nexus
 
+### Snapshot
+
     mvn release:perform
+
+### Release
+
+    mvn clean deploy
 
 # References
 
