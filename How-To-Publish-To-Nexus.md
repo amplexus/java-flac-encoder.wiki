@@ -1,6 +1,12 @@
 # Overview
 
+This page describes how to setup your dev environment to publish an artifact to http://oss.sonatype.org/.
+
 # One Off Activities
+
+## Create A Sonatype Account
+
+[Sign up for a sonatype JIRA account](https://issues.sonatype.org/secure/Signup!default.jspa)
 
 ## Create GPG key
 
