@@ -22,7 +22,7 @@ The output will include the text "key" followed by the key length, a slash and t
 
 Finally, send the key to a keyserver
 
-    gpg --keyserver hkp://pgp.mit.edu --send-keys "_your_key_here_"
+    gpg --keyserver hkp://pgp.mit.edu --send-keys "__your_key_here__"
 
 ## Update $M2_HOME/settings.xml
 
@@ -34,8 +34,8 @@ Finally, send the key to a keyserver
         </server>
         <server>
              <id>sonatype-nexus-staging</id>
-            <username>__your_sonatype_login__</username>
-            <password>__your_sonatype_password__</password>
+            <username>__your_sonatype_login_here__</username>
+            <password>__your_sonatype_password_here__</password>
         </server>
     </servers>
     <profiles>
@@ -45,7 +45,7 @@ Finally, send the key to a keyserver
                 <activeByDefault>true</activeByDefault>
             </activation>
             <properties>
-                <gpg.passphrase>__your_gpg_passphrase__</gpg.passphrase>
+                <gpg.passphrase>__your_gpg_passphrase_here__</gpg.passphrase>
             </properties>
         </profile>
     </profiles>
@@ -54,21 +54,13 @@ Finally, send the key to a keyserver
 
 ## Prepare The Release
 
-    mvn -Dresume=false -Dgpg.passphrase=****** clean release:prepare
+    mvn -Dresume=false -Dgpg.passphrase="__your_pgp_passphrase_here__" clean release:prepare
 
 ## Upload To Nexus
 
-### Snapshot
-
-Note: Ensure the pom.xml version is postfixed with "-SNAPSHOT".
-
-    mvn release:perform
-
-### Release
-
 Note: Ensure the pom.xml version is NOT postfixed with "-SNAPSHOT".
 
-    mvn -Dgpg.passphrase=******** clean deploy -P release-sign-artifacts
+    mvn -Dgpg.passphrase="__your_pgp_passphrase_here__" clean deploy -P release-sign-artifacts
 
 ## Close The Release In Nexus
 
@@ -76,8 +68,6 @@ Note: Ensure the pom.xml version is NOT postfixed with "-SNAPSHOT".
 * Select Staging Repositories
 * Scroll down the repository list to find a repository called "netsourceforgejavaflacencoder"
 * Select that repository and click the "Close" button
-
-## Update your 
 
 # References
 
