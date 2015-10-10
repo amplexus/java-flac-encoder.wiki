@@ -8,9 +8,21 @@ This page describes how to setup your dev environment to publish an artifact to 
 
 [Sign up for a sonatype JIRA account](https://issues.sonatype.org/secure/Signup!default.jspa)
 
-## Create GPG key
+## Create And Publish GPG key
+
+First, create the key:
 
     gpg --gen-key
+
+Now list the public key:
+
+    gpg --list-keys|grep ^pub
+
+The output will include the text "key" followed by the key length, a slash and the key itself.
+
+Finally, send the key to a keyserver
+
+    gpg --keyserver hkp://pgp.mit.edu --send-keys "_your_key_here_"
 
 ## Update $M2_HOME/settings.xml
 
@@ -56,7 +68,7 @@ Note: Ensure the pom.xml version is postfixed with "-SNAPSHOT".
 
 Note: Ensure the pom.xml version is NOT postfixed with "-SNAPSHOT".
 
-    mvn clean deploy
+    mvn -Dgpg.passphrase=******** clean deploy -P release-sign-artifacts
 
 ## Close The Release In Nexus
 
